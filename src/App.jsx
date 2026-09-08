@@ -1,55 +1,37 @@
-import { useEffect, useState } from "react";
-import AddHabitForm from "./components/AddHabitForm.jsx";
-import HabitList from "./components/HabitList.jsx";
-import { loadHabits, saveHabits } from "./lib/storage.js";
-import { todayISO } from "./lib/dates.js";
+import { AtomicProvider } from "./store/AtomicContext.jsx";
+import { useRoute } from "./lib/router.js";
+import NavShell from "./components/layout/NavShell.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import HabitsPage from "./pages/HabitsPage.jsx";
+import LifestylePage from "./pages/LifestylePage.jsx";
+import InsightsPage from "./pages/InsightsPage.jsx";
+import ChallengesPage from "./pages/ChallengesPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 
-export default function App() {
-  const [habits, setHabits] = useState(() => loadHabits());
+const PAGES = {
+  home: HomePage,
+  habits: HabitsPage,
+  lifestyle: LifestylePage,
+  insights: InsightsPage,
+  challenges: ChallengesPage,
+  profile: ProfilePage,
+};
 
-  useEffect(() => {
-    saveHabits(habits);
-  }, [habits]);
-
-  function handleAddHabit(name) {
-    const newHabit = {
-      id: crypto.randomUUID(),
-      name,
-      createdAt: todayISO(),
-      checkIns: [],
-    };
-    setHabits((prev) => [...prev, newHabit]);
-  }
-
-  function handleToggleToday(habitId) {
-    const today = todayISO();
-    setHabits((prev) =>
-      prev.map((habit) => {
-        if (habit.id !== habitId) return habit;
-        const isDone = habit.checkIns.includes(today);
-        return {
-          ...habit,
-          checkIns: isDone
-            ? habit.checkIns.filter((d) => d !== today)
-            : [...habit.checkIns, today],
-        };
-      }),
-    );
-  }
-
-  function handleDelete(habitId) {
-    setHabits((prev) => prev.filter((habit) => habit.id !== habitId));
-  }
+function AppShell() {
+  const route = useRoute();
+  const Page = PAGES[route.path] || HomePage;
 
   return (
-    <main className="app">
-      <h1>Today</h1>
-      <AddHabitForm onAddHabit={handleAddHabit} />
-      <HabitList
-        habits={habits}
-        onToggleToday={handleToggleToday}
-        onDelete={handleDelete}
-      />
-    </main>
+    <NavShell route={route}>
+      <Page params={route.params} />
+    </NavShell>
+  );
+}
+
+export default function App() {
+  return (
+    <AtomicProvider>
+      <AppShell />
+    </AtomicProvider>
   );
 }
