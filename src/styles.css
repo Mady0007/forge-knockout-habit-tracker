@@ -801,6 +801,74 @@ label {
   gap: var(--space-2);
 }
 
+/* =========================================================================
+   Gamification: level progress + milestones
+   ========================================================================= */
+.level-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.level-up-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  margin-bottom: var(--space-4);
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+  .milestone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.milestone-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  background: var(--surface);
+}
+
+.milestone-card.unlocked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.milestone-card.locked {
+  opacity: 0.55;
+}
+
+.milestone-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.milestone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.milestone-card.unlocked .milestone-dot {
+  background: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

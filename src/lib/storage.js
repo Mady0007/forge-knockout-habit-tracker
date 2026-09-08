@@ -45,6 +45,7 @@ const DEFAULT_SETTINGS = {
   sampleDataActive: false,
   migratedLegacy: false,
   onboarded: false,
+  lastSeenLevel: 0, // index into gamification LEVELS — for the one-time "you leveled up" banner
 };
 
 export function loadSettings() {

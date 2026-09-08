@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, useCallback, u
 import * as storage from "../lib/storage.js";
 import { generateSampleData } from "../lib/sampleData.js";
 import { todayISO } from "../lib/dates.js";
+import { computeAtomicPoints, getLevelInfo } from "../lib/analytics/gamification.js";
 
 const AtomicContext = createContext(null);
 
@@ -213,6 +214,20 @@ export function AtomicProvider({ children }) {
     setSettings((prev) => ({ ...prev, energyMode: mode }));
   }, []);
 
+  // ---- Gamification ------------------------------------------------------------
+  // Points and level are always derived live from real stored data — never a
+  // separate counter that could drift out of sync with what actually happened.
+  const levelInfo = useMemo(() => {
+    const points = computeAtomicPoints({ habits, lifestyle, reductions, challenges });
+    return getLevelInfo(points);
+  }, [habits, lifestyle, reductions, challenges]);
+
+  const justLeveledUp = levelInfo.index > (settings.lastSeenLevel ?? 0);
+
+  const acknowledgeLevelUp = useCallback(() => {
+    setSettings((prev) => ({ ...prev, lastSeenLevel: levelInfo.index }));
+  }, [levelInfo.index]);
+
   const value = useMemo(
     () => ({
       habits,
@@ -221,6 +236,9 @@ export function AtomicProvider({ children }) {
       goals,
       challenges,
       settings,
+      levelInfo,
+      justLeveledUp,
+      acknowledgeLevelUp,
       undoBuffer,
       addHabit,
       updateHabit,
@@ -251,6 +269,9 @@ export function AtomicProvider({ children }) {
       goals,
       challenges,
       settings,
+      levelInfo,
+      justLeveledUp,
+      acknowledgeLevelUp,
       undoBuffer,
       addHabit,
       updateHabit,

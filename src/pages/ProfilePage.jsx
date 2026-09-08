@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { useAtomic } from "../store/AtomicContext.jsx";
 import { useTheme } from "../lib/theme.js";
 import { BoltIcon, MoonIcon } from "../components/icons.jsx";
+import LevelProgress from "../components/gamification/LevelProgress.jsx";
+import MilestoneGrid from "../components/gamification/MilestoneGrid.jsx";
 
 const ENERGY_OPTIONS = [
   { key: "low", label: "Low energy" },
@@ -52,6 +54,13 @@ export default function ProfilePage() {
   return (
     <div>
       <h1 className="text-title section">Profile</h1>
+
+      <LevelProgress />
+
+      <div className="section">
+        <h2 className="text-heading section-title">Milestones</h2>
+        <MilestoneGrid />
+      </div>
 
       <div className="card section">
         <h2 className="text-heading" style={{ marginBottom: "var(--space-2)" }}>

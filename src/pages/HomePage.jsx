@@ -5,6 +5,8 @@ import DoItNowCard from "../components/home/DoItNowCard.jsx";
 import RecoveryBanner from "../components/home/RecoveryBanner.jsx";
 import ScoreCard from "../components/insights/ScoreCard.jsx";
 import HabitCard from "../components/habits/HabitCard.jsx";
+import LevelProgress from "../components/gamification/LevelProgress.jsx";
+import LevelUpBanner from "../components/gamification/LevelUpBanner.jsx";
 import { AtomIcon } from "../components/icons.jsx";
 
 export default function HomePage() {
@@ -23,9 +25,11 @@ export default function HomePage() {
         <div className="banner">Sample data — this is a demo dataset, not your own history.</div>
       )}
 
+      <LevelUpBanner />
       <DoItNowCard />
       <RecoveryBanner habits={habits} />
       <ScoreCard compact />
+      <LevelProgress compact />
 
       <div className="section">
         <h2 className="text-heading section-title">Due today</h2>
