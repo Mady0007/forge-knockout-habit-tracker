@@ -1,6 +1,6 @@
 # Rizz.com
 
-Like chess.com, but for flirting. A mobile-first, text-only game: you get a real-life scenario, chat with a fictional adult woman, and an AI judge moves your Elo-style Rizz Score.
+The chess.com for rizz. A mobile-first, text-only game: you get a real-life scenario, chat with a fictional adult woman, and an AI judge moves your Elo-style Rizz Score.
 
 ## Stack
 

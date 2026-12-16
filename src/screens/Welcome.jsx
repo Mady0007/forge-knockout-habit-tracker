@@ -10,9 +10,9 @@ export default function Welcome({ confirmed, onStart }) {
       <header className="hero">
         <Logo />
         <h1>
-          Like chess.com,
+          The chess.com
           <br />
-          <span className="grad">but for flirting.</span>
+          <span className="grad">for rizz.</span>
         </h1>
         <p className="lede">
           You get a real-life situation. You text with a fictional woman. Be charming and your Rizz Score climbs. Be weird and it tanks.
