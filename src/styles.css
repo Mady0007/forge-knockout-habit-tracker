@@ -136,6 +136,7 @@ b { font-weight: 650; }
 .hero { display: flex; flex-direction: column; gap: 14px; padding: 12px 0 4px; }
 .hero h1 { font-size: clamp(2.1rem, 10vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; }
 .lede { color: var(--muted); font-size: 1.05rem; }
+.stereo { align-self: flex-start; font-weight: 700; font-size: 1rem; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--pink) 14%, var(--card)); border: 1px solid color-mix(in srgb, var(--pink) 45%, var(--line)); }
 .steps, .rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
 .card--rules { border-color: color-mix(in srgb, var(--pink) 45%, var(--line)); }
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }

@@ -14,8 +14,11 @@ export default function Welcome({ confirmed, onStart }) {
           <br />
           <span className="grad">for rizz.</span>
         </h1>
+        <p className="stereo">
+          Break the stereotype. <span className="grad">Girls have rizz too.</span>
+        </p>
         <p className="lede">
-          For girls and guys. You get a real-life situation and text with a fictional guy or girl, your pick. Be charming and your Rizz Score climbs. Be weird and it tanks.
+          Rizz isn't just a guy thing. Pick who you want to talk to, a guy or a girl, and text your way through a real-life situation. Be charming and your Rizz Score climbs. Be weird and it tanks.
         </p>
       </header>
 
