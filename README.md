@@ -21,7 +21,7 @@ npm run dev
 
 ## Deploy
 
-Push to `master`. Vercel builds with the Vite preset and deploys `api/*.js` as functions. Set `OPENROUTER_API_KEY` (or `GEMINI_API_KEY`) in the Vercel project's environment variables.
+Live at https://rizz-com.vercel.app. Push to `master` to deploy. Vercel builds with the Vite preset and deploys `api/*.js` as functions. Set `OPENROUTER_API_KEY` (or `GEMINI_API_KEY`) in the Vercel project's environment variables.
 
 ## Rules in brief
 
