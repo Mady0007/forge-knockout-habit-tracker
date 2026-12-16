@@ -55,7 +55,7 @@ export default function App() {
     setError("");
     setScreen("loading");
     try {
-      const r = await api.scenario(level, profile.recentNames);
+      const r = await api.scenario(level, profile.match, profile.recentNames);
       if (r.demo) setDemo(true);
       setScenario(r.scenario);
       setProfile((p) => ({ ...p, recentNames: [r.scenario.character.name, ...p.recentNames].slice(0, 8) }));
@@ -129,6 +129,7 @@ export default function App() {
           mode={mode}
           level={level}
           onMode={setMode}
+          onMatch={(match) => setProfile((p) => ({ ...p, match }))}
           onLevel={setLevel}
           onPlay={findScenario}
           onRules={() => setScreen("welcome")}

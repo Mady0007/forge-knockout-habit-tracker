@@ -33,7 +33,7 @@ export function TierBadge({ rating, size = "md" }) {
 export function InterestMeter({ value, delta }) {
   const mood = value >= 65 ? "warm" : value >= 35 ? "neutral" : "cold";
   return (
-    <div className={`meter meter--${mood}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} aria-label="Her interest">
+    <div className={`meter meter--${mood}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} aria-label="Interest">
       <div className="meter__label">
         <span>Interest</span>
         <span className="meter__value">

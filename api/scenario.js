@@ -10,16 +10,17 @@ export default async function handler(req, res) {
   const body = postOnly(req, res);
   if (!body) return;
   const level = int(body.level, 1, 3, 1);
+  const want = ["woman", "man"].includes(body.match) ? body.match : Math.random() < 0.5 ? "woman" : "man";
   const avoid = Array.isArray(body.avoidNames) ? body.avoidNames.slice(0, 10).map((n) => str(n, 30)) : [];
 
   let raw;
   let demo = false;
   if (!hasKey()) {
-    raw = mockScenario(level, avoid);
+    raw = mockScenario(level, want, avoid);
     demo = true;
   } else {
     const spot = LOCATIONS[level][Math.floor(Math.random() * LOCATIONS[level].length)];
-    const prompt = `Create a level ${level} scenario. Setting idea: ${spot}.${avoid.length ? ` Do not use these names: ${avoid.join(", ")}.` : ""}`;
+    const prompt = `Create a level ${level} scenario. The character is a ${want}. Setting idea: ${spot}.${avoid.length ? ` Do not use these names: ${avoid.join(", ")}.` : ""}`;
     try {
       raw = await generateJSON({ system: SCENARIO_SYSTEM, prompt, schema: scenarioSchema, temperature: 1.1 });
     } catch (err) {
@@ -28,7 +29,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const sc = cleanScenario({ ...raw, level });
+  const sc = cleanScenario({ ...raw, level, character: { ...raw.character, gender: want } });
   const [lo, hi] = RANGES[level];
   sc.difficulty = Math.min(hi, Math.max(lo, sc.difficulty));
   sc.character.age = Math.max(21, sc.character.age);

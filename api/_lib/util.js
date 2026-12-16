@@ -48,6 +48,7 @@ export function cleanScenario(s = {}) {
     twist: str(s.twist, 240),
     character: {
       name: str(c.name, 30) || "Maya",
+      gender: c.gender === "man" ? "man" : "woman",
       age: int(c.age, 18, 60, 25),
       personality: str(c.personality, 200),
       mood: str(c.mood, 120),

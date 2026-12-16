@@ -1,7 +1,7 @@
 import { Hearts, Logo, TierBadge } from "../components/ui.jsx";
-import { LEVELS, isUnlocked, nextTier } from "../lib/game.js";
+import { LEVELS, MATCHES, isUnlocked, nextTier } from "../lib/game.js";
 
-export default function Lobby({ profile, session, mode, level, onMode, onLevel, onPlay, onRules }) {
+export default function Lobby({ profile, session, mode, level, onMode, onMatch, onLevel, onPlay, onRules }) {
   const next = nextTier(profile.rating);
 
   return (
@@ -31,6 +31,17 @@ export default function Lobby({ profile, session, mode, level, onMode, onLevel, 
             <button key={id} role="radio" aria-checked={mode === id} className={`seg__opt${mode === id ? " on" : ""}`} onClick={() => onMode(id)}>
               <b>{name}</b>
               <span>{sub}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="label">Chat with</h2>
+        <div className="seg seg--3" role="radiogroup" aria-label="Chat with">
+          {MATCHES.map((m) => (
+            <button key={m.id} role="radio" aria-checked={profile.match === m.id} className={`seg__opt seg__opt--center${profile.match === m.id ? " on" : ""}`} onClick={() => onMatch(m.id)}>
+              <b>{m.label}</b>
             </button>
           ))}
         </div>

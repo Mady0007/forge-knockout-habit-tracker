@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bubble, Hearts, InterestMeter, TimerRing } from "../components/ui.jsx";
 import { api } from "../lib/api.js";
-import { MAX_CHARS, MAX_TURNS, REPLY_SECONDS, SILENCE_PENALTY, wingmanHint } from "../lib/game.js";
+import { MAX_CHARS, MAX_TURNS, REPLY_SECONDS, SILENCE_PENALTY, pronouns, wingmanHint } from "../lib/game.js";
 
 let seq = 0;
 const uid = () => `m${++seq}`;
@@ -10,6 +10,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function Chat({ scenario, lives, hintAvailable, onUseHint, onFinish, onDemo }) {
   const name = scenario.character.name;
+  const p = pronouns(scenario);
   const [messages, setMessages] = useState([]);
   const [interest, setInterest] = useState(scenario.opening_interest);
   const [lastDelta, setLastDelta] = useState(0);
@@ -55,7 +56,7 @@ export default function Chat({ scenario, lives, hintAvailable, onUseHint, onFini
   }
 
   function silence() {
-    const all = [...messages, { id: uid(), from: "system", text: `…awkward silence. ${name} looks back at her phone.` }];
+    const all = [...messages, { id: uid(), from: "system", text: `…awkward silence. ${name} looks back at ${p.their} phone.` }];
     const i = clamp(interest - SILENCE_PENALTY);
     const t = turn + 1;
     setMessages(all);

@@ -6,6 +6,7 @@ const DEFAULT = {
   rating: START_RATING,
   best: START_RATING,
   confirmed18: false,
+  match: "any",
   rounds: 0,
   wins: 0,
   recentNames: [],

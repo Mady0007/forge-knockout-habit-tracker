@@ -4,11 +4,11 @@ import { mockJudge } from "./_lib/mock.js";
 import { FLAGS, cleanScenario, cleanTranscript, formatTranscript, int, postOnly, str } from "./_lib/util.js";
 
 const END_NOTES = {
-  goal: "She agreed to the goal.",
+  goal: "They agreed to the goal.",
   turns: "The player ran out of messages.",
-  interest: "Her interest dropped to zero and she left.",
-  left: "She left the conversation.",
-  flag: "She ended the chat because the player crossed a boundary.",
+  interest: "Their interest dropped to zero and they left.",
+  left: "They left the conversation.",
+  flag: "They ended the chat because the player crossed a boundary.",
   quit: "The player walked away.",
 };
 

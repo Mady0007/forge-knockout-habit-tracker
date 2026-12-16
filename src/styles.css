@@ -168,6 +168,8 @@ b { font-weight: 650; }
   transition: border-color 0.15s, background 0.15s;
 }
 .seg__opt { display: flex; flex-direction: column; }
+.seg--3 { grid-template-columns: repeat(3, 1fr); }
+.seg__opt--center { align-items: center; justify-content: center; min-height: 48px; }
 .seg__opt span, .level__body span { font-size: 0.8rem; color: var(--muted); }
 .seg__opt.on, .level.on { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 10%, var(--card)); }
 

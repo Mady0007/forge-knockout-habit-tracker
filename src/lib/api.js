@@ -17,7 +17,7 @@ async function post(path, body) {
 const strip = (messages) => messages.map(({ from, text }) => ({ from, text }));
 
 export const api = {
-  scenario: (level, avoidNames) => post("/api/scenario", { level, avoidNames }),
+  scenario: (level, match, avoidNames) => post("/api/scenario", { level, match, avoidNames }),
   chat: ({ scenario, messages, message, interest, turn }) =>
     post("/api/chat", { scenario, transcript: strip(messages), message, interest, turn }),
   judge: ({ scenario, chat }) =>

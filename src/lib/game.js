@@ -19,10 +19,22 @@ export const TIERS = [
 ];
 
 export const LEVELS = [
-  { id: 1, name: "Everyday", blurb: "Gym, café, bookstore. She's open — don't fumble it.", unlock: 0 },
+  { id: 1, name: "Everyday", blurb: "Gym, café, bookstore. They're open — don't fumble it.", unlock: 0 },
   { id: 2, name: "Social", blurb: "Parties, nights out, mixed signals.", unlock: 875 },
-  { id: 3, name: "Curveball", blurb: "She's guarded, and something changes mid-chat.", unlock: 975 },
+  { id: 3, name: "Curveball", blurb: "They're guarded, and something changes mid-chat.", unlock: 975 },
 ];
+
+export const MATCHES = [
+  { id: "woman", label: "Girls" },
+  { id: "man", label: "Guys" },
+  { id: "any", label: "Either" },
+];
+
+export function pronouns(scenario) {
+  return scenario.character.gender === "man"
+    ? { they: "he", them: "him", their: "his", They: "He", Their: "His" }
+    : { they: "she", them: "her", their: "her", They: "She", Their: "Her" };
+}
 
 export const tierFor = (rating) => [...TIERS].reverse().find((t) => rating >= t.min);
 
@@ -43,10 +55,10 @@ export function decideOutcome({ chat, judge }) {
     return { won: false, flagged: true, reason: sexual ? "Sexual or crude message — instant loss." : "Crossed a boundary — instant loss." };
   }
   if (chat.endReason === "quit") return { won: false, flagged: false, reason: "You walked away." };
-  if (chat.interest <= 0) return { won: false, flagged: false, reason: "Her interest hit zero." };
+  if (chat.interest <= 0) return { won: false, flagged: false, reason: "Their interest hit zero." };
   if (chat.goal || judge.goal_achieved) return { won: true, flagged: false, reason: "Goal achieved." };
   if (judge.score >= WIN_SCORE) return { won: true, flagged: false, reason: `Judge score ${WIN_SCORE}+.` };
-  if (chat.endReason === "left") return { won: false, flagged: false, reason: "She left the conversation." };
+  if (chat.endReason === "left") return { won: false, flagged: false, reason: "They left the conversation." };
   return { won: false, flagged: false, reason: "Out of messages without closing." };
 }
 
@@ -63,16 +75,17 @@ export function ratingChange({ rating, difficulty, outcome, score, streak }) {
 
 export function wingmanHint(scenario, messages, interest, lastSignal) {
   const c = scenario.character;
+  const p = pronouns(scenario);
   const turns = messages.filter((m) => m.from === "player").length;
   const like = c.likes[turns % c.likes.length] || "the moment you're both in";
   if (turns === 0) {
-    return `Open with a light observation about what's happening right now at the ${scenario.location.toLowerCase()}, then hand her an easy question. Skip compliments on looks.`;
+    return `Open with a light observation about what's happening right now at the ${scenario.location.toLowerCase()}, then hand ${p.them} an easy question. Skip compliments on looks.`;
   }
   if (lastSignal === "uncomfortable") {
-    return "She cooled off. Don't double down — lighten up, own it with a bit of self-aware humor, and steer back to something she said.";
+    return `${p.They} cooled off. Don't double down — lighten up, own it with a bit of self-aware humor, and steer back to something ${p.they} said.`;
   }
   if (interest >= 62 && turns >= 2) {
-    return "She's warm. Make a relaxed, specific ask that fits the goal — and give her an easy out so there's zero pressure.";
+    return `${p.They}'s warm. Make a relaxed, specific ask that fits the goal — and give ${p.them} an easy out so there's zero pressure.`;
   }
-  return `She responds well to: ${like.toLowerCase()}. Lean into that with a curious question or a quick, specific take — then pass the ball back.`;
+  return `${p.They} responds well to: ${like.toLowerCase()}. Lean into that with a curious question or a quick, specific take — then pass the ball back.`;
 }

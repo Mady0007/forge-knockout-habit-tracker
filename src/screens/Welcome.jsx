@@ -15,16 +15,16 @@ export default function Welcome({ confirmed, onStart }) {
           <span className="grad">for rizz.</span>
         </h1>
         <p className="lede">
-          You get a real-life situation. You text with a fictional woman. Be charming and your Rizz Score climbs. Be weird and it tanks.
+          For girls and guys. You get a real-life situation and text with a fictional guy or girl, your pick. Be charming and your Rizz Score climbs. Be weird and it tanks.
         </p>
       </header>
 
       <section className="card">
         <h2>How a round works</h2>
         <ol className="steps">
-          <li>You get a scene, her name, and a goal, such as getting her number.</li>
+          <li>You get a scene, who you're talking to, and a goal, such as getting their number.</li>
           <li>You get up to <b>{MAX_TURNS} messages</b> of {MAX_CHARS} characters each, and <b>{REPLY_SECONDS}s</b> per reply. If you stall, there's an awkward silence.</li>
-          <li>Her <b>interest meter</b> (0–100) moves after every message.</li>
+          <li>Their <b>interest meter</b> (0–100) moves after every message.</li>
           <li>An AI judge scores the whole chat. You win if you reach the goal or score <b>{WIN_SCORE}+</b>.</li>
         </ol>
       </section>
@@ -48,8 +48,8 @@ export default function Welcome({ confirmed, onStart }) {
         <h2>House rules</h2>
         <ul className="rules">
           <li>Be playful, witty, confident and respectful.</li>
-          <li><b>No sexual or crude messages, ever.</b> She'll leave, your score drops hard and you lose a heart.</li>
-          <li>Pushing after a "no", insulting or pressuring her also tanks your score.</li>
+          <li><b>No sexual or crude messages, ever.</b> They'll leave, your score drops hard and you lose a heart.</li>
+          <li>Pushing after a "no", insulting or pressuring them also tanks your score.</li>
           <li>All characters are fictional adults.</li>
         </ul>
       </section>
