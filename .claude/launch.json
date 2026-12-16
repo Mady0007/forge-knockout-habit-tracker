@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "atomic-dev",
+      "name": "rizz-dev",
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": ["scripts/dev.sh"],
       "port": 5173
